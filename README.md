@@ -13,3 +13,7 @@ Live crypto trend bot for the make.fun bounty `predicted-crypto-race-01`
   the live bot reads `CT_API_KEY` and `RACE_COMMIT8` from the environment.
 
 Run live: `CT_API_KEY=... RACE_COMMIT8=<commit8> node node/bot.mjs`
+
+[![make.fun · predicted-crypto-race-01](https://make.fun/badge/predicted-crypto-race-01.svg)](https://make.fun/bounty/predicted-crypto-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+[![rank](https://make.fun/badge/predicted-crypto-race-01/mozard-eth/najwa-momentum-bot/rank.svg)](https://make.fun/bounty/predicted-crypto-race-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+[![reward](https://make.fun/badge/predicted-crypto-race-01/mozard-eth/najwa-momentum-bot/reward.svg)](https://make.fun/bounty/predicted-crypto-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
