@@ -9,7 +9,7 @@ const COMMIT8 = process.env.RACE_COMMIT8;
 if (!KEY || !/^[0-9a-f]{8}$/i.test(COMMIT8 || "")) throw new Error("CT_API_KEY and RACE_COMMIT8 required");
 const SYMBOLS = ["BTC-USD", "ETH-USD", "SOL-USD"];
 const WEIGHTS = { "BTC-USD": 0.5, "ETH-USD": 0.3, "SOL-USD": 0.2 };
-const GROSS = Number(process.env.GROSS_EXPOSURE || "1.6"); // x equity, aggressive but capped
+const GROSS = Number(process.env.GROSS_EXPOSURE || "0.95"); // x equity max, spot cash-only
 const SLICES = Number(process.env.SLICES || "4");
 const POLL_SEC = Number(process.env.POLL_INTERVAL_SEC || "240");
 const FLATTEN_AT = process.env.FLATTEN_AT || "2026-12-23T11:30:00Z"; // 30 min before deadline
@@ -57,7 +57,10 @@ async function tick() {
     let target = 0;
     if (!flatten) {
       const s = signal(closes);
-      target = (equity * GROSS * WEIGHTS[sym] * s) / price;
+      // Spot is cash-only (no shorts): long-only allocation, small base long
+      // scaled by trend strength, zero only in a hard downtrend.
+      const factor = Math.max(0, Math.min(1, 0.35 + 0.65 * s));
+      target = (equity * GROSS * WEIGHTS[sym] * factor) / price;
       // trailing stop: cut target to zero after a 1.2% pullback from the peak while long
       const peak = Math.max(peaks.get(sym) || price, price);
       peaks.set(sym, peak);
